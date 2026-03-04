@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Activities - StayFinder</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Segoe UI",sans-serif;
+
+    /* PREMIUM BACKGROUND */
+    background:
+        linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)),
+        url("living-room-act.jpg");   /* put your image name here */
+     backdrop-filter:blur(03px);
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 40px;
+    background:rgba(0,0,0,0.5);
+    backdrop-filter:blur(15px);
+    color:white;
+}
+
+.navbar .left{
+    font-size:20px;
+    font-weight:600;    
+}
+
+.navbar .right{
+    font-size:22px;
+    font-weight:700;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1100px;
+    margin:40px auto;
+}
+
+.section{
+    margin-bottom:40px;
+}
+
+.section h3{
+    margin-bottom:15px;
+    color:white;
+}
+
+/* CARDS */
+.cards{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(15px);
+    width:260px;
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    border:1px solid rgba(255,255,255,0.2);
+    color:white;
+    transition:0.3s ease;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 20px 40px rgba(0,0,0,0.6);
+}
+
+.card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:15px;
+}
+
+.price{
+    color:#4facfe;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="left">Activities</div>
+    <div class="right">StayFinder</div>
+</div>
+
+<div class="container">
+
+    <div class="section">
+        <h3>Recently Viewed</h3>
+        <div class="cards" id="recentlyViewed"></div>
+    </div>
+
+    <div class="section">
+        <h3>Saved Listings</h3>
+        <div class="cards" id="savedListings"></div>
+    </div>
+
+</div>
+
+<script>
+
+/* SAMPLE DATA (Simulating User Activity) */
+if(!localStorage.getItem("recent")){
+    localStorage.setItem("recent", JSON.stringify([
+        {name:"Comfort PG", price:"₹6000 / month", img:"https://via.placeholder.com/300x200"},
+        {name:"Lake View Hostel", price:"₹7000 / month", img:"https://via.placeholder.com/300x200"}
+    ]));
+}
+
+if(!localStorage.getItem("saved")){
+    localStorage.setItem("saved", JSON.stringify([
+        {name:"City Hostel", price:"₹7500 / month", img:"https://via.placeholder.com/300x200"}
+    ]));
+}
+
+/* LOAD ACTIVITIES */
+function loadActivities(){
+    const recent = JSON.parse(localStorage.getItem("recent")) || [];
+    const saved = JSON.parse(localStorage.getItem("saved")) || [];
+
+    const recentContainer = document.getElementById("recentlyViewed");
+    const savedContainer = document.getElementById("savedListings");
+
+    recentContainer.innerHTML = "";
+    savedContainer.innerHTML = "";
+
+    recent.forEach(property => {
+        recentContainer.innerHTML += `
+            <div class="card">
+                <img src="${property.img}">
+                <div class="card-content">
+                    <h4>${property.name}</h4>
+                    <p class="price">${property.price}</p>
+                </div>
+            </div>
+        `;
+    });
+
+    saved.forEach(property => {
+        savedContainer.innerHTML += `
+            <div class="card">
+                <img src="${property.img}">
+                <div class="card-content">
+                    <h4>${property.name}</h4>
+                    <p class="price">${property.price}</p>
+                </div>
+            </div>
+        `;
+    });
+}
+
+loadActivities();
+
+</script>
+
+</body>
+</html>

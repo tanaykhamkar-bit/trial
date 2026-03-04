@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Leaflet Map</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <style>
+    #map {
+      width: 98vw;
+      height: 90vh;
+    }
+
+    .search-box{
+       background-color: rgb(254, 243, 228);
+        margin: 6px;
+        padding: 3px;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+    }
+
+    input {
+    padding: 12px 14px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+  }
+
+  input:focus {
+    border-color: #ff5757;
+    box-shadow: 0 0 6px rgba(255, 167, 167, 0.4);
+  }
+
+  button {
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    border: none;
+    background: #ff4040;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    background: #4338ca;
+    transform: scale(1.05);
+  }
+
+  button:active {
+    transform: scale(0.97);
+  }
+  </style>
+</head>
+
+<body>
+
+    <div class="search-box">
+            <input type="text" placeholder="Enter area or address">
+            <button type="button">Search</button>
+    </div>
+
+<div id="map"></div>
+
+<script>
+    
+  var map = L.map('map').setView([19.2179, 73.1631], 15);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+  }).addTo(map);
+
+
+  // Search bar
+  var geocoder = L.Control.geocoder({
+    defaultMarkGeocode: false
+  }).addTo(map);
+
+  geocoder.on('markgeocode', function(e) {
+    var latlng = e.geocode.center;
+    map.setView(latlng, 16);
+
+    L.marker(latlng)
+      .addTo(map)
+      .bindPopup(e.geocode.name)
+      .openPopup();
+  });
+
+  // Click to add draggable marker
+  map.on('click', function(e) {
+    L.marker(e.latlng, { draggable: true })
+      .addTo(map)
+      .bindPopup("Property Location")
+      .openPopup();
+  });
+
+</script>
+
+</body>
+</html>

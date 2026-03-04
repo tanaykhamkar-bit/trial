@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StayFinder</title>
+
+   <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", sans-serif;
+}
+
+/* ================= PREMIUM BACKGROUND ================= */
+body {
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Background Image */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("living-room.jpg") no-repeat center center/cover;
+    filter: blur(0px);
+    z-index: -2;
+}
+
+/* Dark Overlay */
+body::after {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.65);
+    z-index: -1;
+}
+
+/* -------- TOP NAVBAR -------- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 40px;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    color: white;
+}
+
+.nav-left a {
+    margin-right: 25px;
+    text-decoration: none;
+    color: white;
+    font-weight: 500;
+}
+
+.nav-left a:hover {
+    text-decoration: underline;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* -------- TAGLINE SECTION -------- */
+.tagline-section {
+    text-align: center;
+    padding: 50px 20px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    margin: 30px auto;
+    width: 90%;
+}
+
+.tagline-section h3 {
+    font-size: 26px;
+    margin-bottom: 12px;
+    color: white;
+}
+
+.tagline-section p {
+    font-size: 15px;
+    max-width: 600px;
+    margin: auto;
+    color: #f1f1f1;
+}
+
+/* -------- SEARCH SECTION -------- */
+.search-section {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+}
+
+.search-box {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(15px);
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 420px;
+    text-align: center;
+}
+
+.search-box input,
+.search-box select {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    border: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.9);
+}
+
+.search-box button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(150deg, #1f3c88, #1dbf73);
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    color: #1b4332;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    transform: scale(1.03);
+    opacity: 0.95;
+}
+
+/* -------- BOTTOM NAV -------- */
+.bottom-nav {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    background: rgba(0,0,0,0.4);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -4px 15px rgba(0,0,0,0.4);
+    overflow-x: auto;
+}
+
+.bottom-item {
+    text-align: center;
+    padding: 10px;
+    background-color: rgba(255,255,255,0.15);
+    width: 22%;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    color: white;
+    border: none;
+}
+
+.bottom-item:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+/* ================================= */
+/* ========= MOBILE VIEW =========== */
+/* ================================= */
+@media (max-width: 768px) {
+
+.navbar {
+    flex-direction: column;
+    align-items: center;
+    padding: 15px;
+}
+
+.logo {
+    order: -1;
+    margin-bottom: 10px;
+}
+
+.nav-left {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.nav-left a {
+    margin: 8px 12px;
+}
+
+.search-box {
+    width: 100%;
+}
+
+.tagline-section h3 {
+    font-size: 20px;
+}
+
+.tagline-section p {
+    font-size: 14px;
+}
+
+.bottom-nav {
+    flex-wrap: nowrap;
+}
+
+.bottom-item {
+    width: 22%;
+    font-size: 12px;
+    padding: 8px;
+}
+}
+</style>
+
+</head>
+
+<body>
+
+    <!-- TOP PART -->
+    <div class="navbar">
+        <div class="nav-left">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Explore</a>
+            <a href="#">Settings</a>
+        </div>
+        <div class="logo">StayFinder</div>
+    </div>
+
+    <!-- SECOND PART -->
+    <div class="tagline-section">
+        <h3>Find Your Perfect Stay, Anytime, Anywhere</h3>
+        <p>
+            StayFinder helps you discover PGs, hostels, and rental homes
+            around your preferred location with ease and comfort.
+        </p>
+    </div>
+
+    <!-- THIRD PART -->
+    <div class="search-section">
+        <div class="search-box">
+            <input type="text" placeholder="Enter area or address">
+
+            <select>
+                <option disabled selected>Select Property Type</option>
+                <option>PG</option>
+                <option>Hostel</option>
+                <option>Rent</option>
+            </select>
+
+            <button>Search Stay</button>
+        </div>
+    </div>
+
+    <!-- LAST PART -->
+    <div class="bottom-nav">
+    <button class="bottom-item" onclick="window.location.href='profile.html'">👤 Profile</button>
+    <button class="bottom-item" onclick="window.location.href='leaflet.html'"> 🗺 Map</button>
+    <button class="bottom-item" onclick="window.location.href='activities.html'">🎯 Activities</button>
+    <button class="bottom-item" onclick="window.location.href='history.html'">🕒 History</button>
+</div>
+
+</body>
+</html>

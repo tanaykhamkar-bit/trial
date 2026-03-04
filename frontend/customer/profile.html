@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profile - StayFinder</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Segoe UI", sans-serif;
+
+    /* BACKGROUND IMAGE */
+    background: 
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("living-room-prof.jpg");   /* <-- Add your downloaded image name here */
+        
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+/* NAVBAR */
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:16px 40px;
+    background:rgba(0,0,0,0.4);
+    backdrop-filter: blur(05px);
+    color:white;
+}
+
+.navbar .left{
+    font-size:20px;
+    font-weight:600;
+}
+
+.navbar .right{
+    font-size:22px;
+    font-weight:700;
+}
+
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    display:flex;
+    gap:30px;
+}
+
+/* PROFILE CARD */
+.profile-card{
+    width:30%;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    text-align:center;
+    color:white;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.profile-img-wrapper{
+    position:relative;
+    display:inline-block;
+}
+
+.profile-card img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    object-fit:cover;
+    border:3px solid white;
+}
+
+.add-photo{
+    position:absolute;
+    bottom:0;
+    right:0;
+    width:32px;
+    height:32px;
+    background:#4facfe;
+    color:white;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+    cursor:pointer;
+    border:3px solid white;
+}
+
+#fileInput{
+    display:none;
+}
+
+.edit-btn{
+    margin-top:15px;
+    padding:10px;
+    border:none;
+    width:100%;
+    background:#4facfe;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* DETAILS */
+.details{
+    flex:1;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding:25px;
+    border-radius:14px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    color:white;
+    border:1px solid rgba(255,255,255,0.2);
+}
+
+.detail-item{
+    margin-bottom:18px;
+}
+
+.detail-item label{
+    font-size:13px;
+    color:#ddd;
+}
+
+.detail-item p{
+    margin:4px 0;
+    font-weight:500;
+}
+
+/* FORM */
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group input{
+    width:96%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid rgba(255,255,255,0.3);
+    background:rgba(255,255,255,0.15);
+    color:white;
+}
+
+.form-group input::placeholder{
+    color:#ddd;
+}
+
+.save-btn{
+    padding:10px;
+    width:100%;
+    border:none;
+    background:#4facfe;
+    color:white;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+hr{
+    border:1px solid rgba(255,255,255,0.2);
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="left">Profile</div>
+    <div class="right">StayFinder</div>
+</div>
+
+<div class="container">
+
+    <div class="profile-card">
+
+        <div class="profile-img-wrapper">
+            <img id="profileImage" src="https://via.placeholder.com/150">
+            <label for="fileInput" class="add-photo">+</label>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <h3 id="displayName">Your Name</h3>
+        <p>Student</p>
+    </div>
+
+    <div class="details">
+
+        <div class="form-group">
+            <input type="text" id="nameInput" placeholder="Enter Name">
+        </div>
+
+        <div class="form-group">
+            <input type="email" id="emailInput" placeholder="Enter Email">
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="phoneInput" placeholder="Enter Phone">
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="collegeInput" placeholder="Enter College">
+        </div>
+
+        <button class="save-btn" onclick="saveProfile()">Save Details</button>
+
+        <hr style="margin:25px 0;">
+
+        <div class="detail-item">
+            <label>Email</label>
+            <p id="displayEmail">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Phone</label>
+            <p id="displayPhone">-</p>
+        </div>
+
+        <div class="detail-item">
+            <label>College</label>
+            <p id="displayCollege">-</p>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const profileImage = document.getElementById("profileImage");
+
+fileInput.addEventListener("change", function(){
+    const file = this.files[0];
+    if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            profileImage.src = e.target.result;
+            localStorage.setItem("profileImage", e.target.result);
+        }
+        reader.readAsDataURL(file);
+    }
+});
+
+function saveProfile(){
+    const name = document.getElementById("nameInput").value;
+    const email = document.getElementById("emailInput").value;
+    const phone = document.getElementById("phoneInput").value;
+    const college = document.getElementById("collegeInput").value;
+
+    localStorage.setItem("name", name);
+    localStorage.setItem("email", email);
+    localStorage.setItem("phone", phone);
+    localStorage.setItem("college", college);
+
+    loadProfile();
+}
+
+function loadProfile(){
+    document.getElementById("displayName").innerText = localStorage.getItem("name") || "Your Name";
+    document.getElementById("displayEmail").innerText = localStorage.getItem("email") || "-";
+    document.getElementById("displayPhone").innerText = localStorage.getItem("phone") || "-";
+    document.getElementById("displayCollege").innerText = localStorage.getItem("college") || "-";
+
+    const savedImage = localStorage.getItem("profileImage");
+    if(savedImage){
+        profileImage.src = savedImage;
+    }
+}
+
+loadProfile();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StayFinder Dashboard</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* ================= PREMIUM BACKGROUND ================= */
+body {
+    height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* Background Image */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("living-room.jpg") no-repeat center center/cover;
+    filter: blur(6px);
+    z-index: -2;
+}
+
+/* Dark Overlay */
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: -1;
+}
+
+/* NAVBAR */
+.navbar {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   padding: 16px 40px;
+   background: rgba(0,0,0,0.5);
+   backdrop-filter: blur(10px);
+   color: white;
+}
+
+.profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.profile img {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: gray;
+}
+
+.app-name {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+/* MAIN CONTAINER */
+.main {
+    height: calc(100vh - 60px);
+    display: flex;
+}
+
+/* LEFT & RIGHT GLASS */
+.left, .right {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(px);
+    width: 50%;
+    padding: 15px;
+}
+
+/* LEFT SIDE */
+.left {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Income & Expense */
+.top-boxes {
+    display: flex;
+    height: 75%;
+    width: 100%;
+    gap: 15px;
+}
+
+.box {
+    flex: 1;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+}
+
+.box h3 {
+    margin-bottom: 10px;
+}
+
+.income {
+    border-left: 6px solid #22c55e;
+}
+
+.expense {
+    border-left: 6px solid #ef4444;
+}
+
+/* ADD AMOUNT */
+.add-amount {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.add-amount input {
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 6px;
+    border: none;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 16px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.earned {
+    background: #22c55e;
+}
+
+.spent {
+    background: #ef4444;
+}
+
+.buttons button:hover {
+    transform: scale(1.05);
+}
+
+/* RIGHT SIDE */
+.right {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.properties {
+    height: 80%;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    overflow-y: auto;
+}
+
+.property-item {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.add-property {
+    height: 20%;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.add-property button {
+    padding: 12px 20px;
+    font-size: 18px;
+    border: none;
+    background: #22c55e;
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.add-property button:hover {
+    transform: scale(1.05);
+}
+
+/* POPUP */
+.popup {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.popup-content {
+    background: rgba(255,255,255,0.95);
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+    color: black;
+}
+
+/* ================= MOBILE VIEW ================= */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 12px 20px;
+    }
+
+    .profile {
+        order: -1;
+    }
+
+    .main {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .left, .right {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .top-boxes {
+        flex-direction: row;
+        width: 100%;
+        height: auto;
+        gap: 10px;
+    }
+
+    .box {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .add-amount {
+        width: 100%;
+    }
+
+    .buttons {
+        flex-direction: column;
+    }
+
+    .buttons button {
+        width: 100%;
+    }
+
+    .properties {
+        height: auto;
+    }
+
+    .add-property {
+        height: auto;
+        padding: 15px;
+    }
+
+    .add-property button {
+        width: 100%;
+    }
+
+    .popup-content {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="profile">
+        <img alt="User">
+        <span>User</span>
+    </div>
+    <div class="app-name">StayFinder</div>
+</div>
+
+<div class="main">
+
+    <div class="left">
+        <div class="top-boxes">
+            <div class="box income">
+                <h3>Income</h3>
+            </div>
+            <div class="box expense">
+                <h3>Expense</h3>
+            </div>
+        </div>
+
+        <div class="add-amount">
+            <h3>Add Amount</h3>
+            <input type="number" placeholder="Enter amount">
+            <input type="text" placeholder="Property">
+            <input type="text" placeholder="Details">
+            <div class="buttons">
+                <button class="earned">Earned</button>
+                <button class="spent">Spent</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="right">
+        <div class="properties" id="propertyList">
+            <h3>Your Properties</h3>
+        </div>
+
+        <div class="add-property">
+            <button onclick="window.location.href='addprop.html'">Add Property +</button>
+        </div>
+    </div>
+
+</div>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h3>Add Property</h3>
+        <button onclick="addProperty()">Save</button>
+        <button onclick="closePopup()">Cancel</button>
+    </div>
+</div>
+
+<script>
+function openPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function addProperty() {
+    const list = document.getElementById("propertyList");
+    const div = document.createElement("div");
+    div.className = "property-item";
+    div.innerText = "New Property Added";
+    list.appendChild(div);
+    closePopup();
+}
+
+function openPopup() {
+    document.getElementById("popup").style.display = "flex";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+
+function addProperty() {
+    const list = document.getElementById("propertyList");
+    const div = document.createElement("div");
+    div.className = "property-item";
+    div.innerText = "New Property Added";
+    list.appendChild(div);
+    closePopup();
+}
+
+/* ================= INCOME & EXPENSE LOGIC ================= */
+
+const amountInput = document.querySelector('input[type="number"]');
+const propertyInput = document.querySelectorAll('input[type="text"]')[0];
+const detailsInput = document.querySelectorAll('input[type="text"]')[1];
+
+const incomeBox = document.querySelector(".income");
+const expenseBox = document.querySelector(".expense");
+
+const earnedBtn = document.querySelector(".earned");
+const spentBtn = document.querySelector(".spent");
+
+function createEntry(amount, property, details) {
+    const entry = document.createElement("div");
+    entry.style.marginBottom = "12px";
+    entry.style.paddingBottom = "8px";
+    entry.style.borderBottom = "1px solid #ddd";
+
+    const amountDiv = document.createElement("div");
+    amountDiv.innerText = "₹ " + amount;
+    amountDiv.style.fontSize = "20px";
+    amountDiv.style.fontWeight = "bold";
+    amountDiv.style.color = "#111";
+
+    const propertyDiv = document.createElement("div");
+    propertyDiv.innerText = property;
+    propertyDiv.style.fontSize = "15px";
+    propertyDiv.style.color = "#444";
+    propertyDiv.style.marginTop = "2px";
+
+    const detailsDiv = document.createElement("div");
+    detailsDiv.innerText = details;
+    detailsDiv.style.fontSize = "13px";
+    detailsDiv.style.color = "#888";
+    detailsDiv.style.marginTop = "2px";
+
+    entry.appendChild(amountDiv);
+    entry.appendChild(propertyDiv);
+    entry.appendChild(detailsDiv);
+
+    return entry;
+}
+
+earnedBtn.addEventListener("click", function() {
+    const amount = amountInput.value;
+    const property = propertyInput.value;
+    const details = detailsInput.value;
+
+    if (amount === "" || property === "") {
+        alert("Please enter amount and property");
+        return;
+    }
+
+    const entry = createEntry(amount, property, details);
+    incomeBox.appendChild(entry);
+
+    amountInput.value = "";
+    propertyInput.value = "";
+    detailsInput.value = "";
+});
+
+spentBtn.addEventListener("click", function() {
+    const amount = amountInput.value;
+    const property = propertyInput.value;
+    const details = detailsInput.value;
+
+    if (amount === "" || property === "") {
+        alert("Please enter amount and property");
+        return;
+    }
+
+    const entry = createEntry(amount, property, details);
+    expenseBox.appendChild(entry);
+
+    amountInput.value = "";
+    propertyInput.value = "";
+    detailsInput.value = "";
+});
+
+window.onload = function(){
+
+    let properties = JSON.parse(localStorage.getItem("properties")) || [];
+
+    let container = document.getElementById("propertyList");
+
+    container.innerHTML = "<h3>Your Properties</h3>";
+
+    properties.forEach(function(p){
+
+        let card = document.createElement("div");
+        card.style.background = "white";
+        card.style.padding = "15px";
+        card.style.marginBottom = "10px";
+        card.style.borderRadius = "8px";
+        card.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)";
+
+        card.innerHTML = `
+            <h4>${p.name}</h4>
+            <p>Latitude: ${p.lat.toFixed(4)}</p>
+            <p>Longitude: ${p.lng.toFixed(4)}</p>
+        `;
+
+        container.appendChild(card);
+    });
+}
+</script>
+
+</body>
+</html>
